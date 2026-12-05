@@ -1,0 +1,17 @@
+# Exclude heavy local runtime files while preserving bundled world flags & emblems
+node_modules/
+logs/
+bin/
+data/*
+!data/world-flags-pack.json
+storage/uploads/
+storage/outputs/
+storage/thumbs/
+.git/
+*.log
+*.pid
+*.db
+*.db-shm
+*.db-wal
+__pycache__/
+*.pyc

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viral Video Studio — Canlı Üretim Paneli</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mark">
+        <div class="brand-icon">V</div>
+        <div>
+          <div class="brand-title">Viral Video Studio</div>
+          <div class="brand-sub">Referans Analiz &amp; Özgün Viral Video Üretimi</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="liveBadge" class="live-pill">
+          <span class="pulse-dot"></span>
+          <span id="liveText">Canlı Bağlantı Aktif</span>
+        </div>
+        <div id="aiBadge" class="badge badge-output hidden">⚡ NVIDIA AI Aktif</div>
+        <button id="selfHealBadgeBtn" class="badge badge-completed" style="cursor:pointer;" title="Otomatik Hata Denetimi ve Kurtarma Kayıtları">🩺 Otomatik Denetim: Aktif</button>
+        <button id="toggleUploadBtn" class="btn btn-primary">+ Referans Video Yükle</button>
+        <button id="settingsBtn" class="btn">Ayarlar</button>
+        <button id="logoutBtn" class="btn">Çıkış</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 24/7 Autonomous Factory Bar -->
+    <section id="factoryBar" class="active-banner" style="background:linear-gradient(135deg, rgba(16,185,129,0.13), rgba(124,92,255,0.14));border-color:rgba(16,185,129,0.35);">
+      <div class="active-banner-head">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span id="factoryBadge" class="badge badge-completed">🏭 7/24 Otomatik Fabrika</span>
+          <strong id="factoryCountLabel" style="font-size:13px;color:var(--text-muted);">0 otomatik bölüm</strong>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="factoryToggleBtn" class="btn btn-sm btn-danger">⏹ Durdur</button>
+        </div>
+      </div>
+      <div id="factoryMessage" style="font-size:13px;color:var(--text);">Durum yükleniyor...</div>
+    </section>
+
+    <!-- Live Working Banner -->
+    <section id="activeBanner" class="active-banner hidden">
+      <div class="active-banner-head">
+        <div class="active-banner-tag">
+          <span class="pulse-dot"></span>
+          <span>Canlı Üretim Devam Ediyor</span>
+        </div>
+        <span id="activeCountText" style="font-size:12px;color:#c4b5fd;font-weight:600;"></span>
+      </div>
+      <div id="activeList" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Toplam Proje</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Sırada Bekleyen</div>
+        <div class="stat-value" id="statQueued" style="color:#cbd5e1;">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Canlı Üretimde</div>
+        <div class="stat-value" id="statActive" style="color:var(--amber);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Hazır Viral Video</div>
+        <div class="stat-value" id="statReady" style="color:var(--emerald);">0</div>
+      </div>
+    </section>
+
+    <!-- Upload Panel -->
+    <section id="uploadPanel" class="upload-panel">
+      <div class="upload-header">
+        <div>
+          <h2>Referans Video Gönder</h2>
+          <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">
+            İlham aldığın videoyu yükle — izleyip aynı viral mantıkta özgün video üreteyim.
+          </div>
+        </div>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <input id="fileInput" type="file" accept="video/mp4,video/quicktime,video/webm,video/x-matroska,video/x-msvideo,.mp4,.mov,.webm,.mkv,.avi" class="hidden" />
+        <div class="dropzone-icon">🎬</div>
+        <div class="dropzone-title">Videoyu buraya sürükle bırak veya seçmek için tıkla</div>
+        <div class="dropzone-sub">MP4, MOV, WEBM, MKV, AVI • Maksimum 2 GB</div>
+      </div>
+
+      <div id="selectedFileBar" class="selected-file-bar hidden">
+        <div>
+          <strong id="selectedFileName"></strong>
+          <span id="selectedFileSize" style="color:var(--text-muted);margin-left:8px;"></span>
+        </div>
+        <button type="button" id="clearFileBtn" class="btn btn-sm">Değiştir</button>
+      </div>
+
+      <div class="upload-form-grid">
+        <div class="field">
+          <label for="jobTitle">Proje Başlığı (opsiyonel)</label>
+          <input id="jobTitle" class="input" type="text" placeholder="Örn: 3 Saniyelik Kanca — Ürün Tanıtım Stili" maxlength="140" />
+        </div>
+        <div class="field">
+          <label for="jobFormat">Hedef Format</label>
+          <select id="jobFormat" class="select">
+            <option value="Referansla Aynı">Referansla Aynı</option>
+            <option value="9:16 Reels / Shorts / TikTok">9:16 Reels / Shorts / TikTok</option>
+            <option value="16:9 YouTube">16:9 YouTube</option>
+            <option value="1:1 Kare">1:1 Kare</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:14px;">
+        <label for="jobNotes">Özel Notların / İsteklerin (opsiyonel)</label>
+        <textarea id="jobNotes" class="textarea" placeholder="Örn: Türkçe seslendirme olsun, aynı kurgu temposunda ama teknoloji/finans konusunda özgün bir viral hikaye çıkar..."></textarea>
+      </div>
+
+      <div id="uploadProgressWrap" class="hidden" style="margin-top:16px;">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
+          <span id="uploadProgressLabel">Yükleniyor...</span>
+          <strong id="uploadProgressPct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="uploadProgressFill" class="progress-fill" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:10px;">
+        <button id="uploadSubmitBtn" class="btn btn-primary" disabled>Videoyu Gönder ve Sıraya Al</button>
+      </div>
+    </section>
+
+    <!-- Filter Toolbar -->
+    <section class="toolbar">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="tab-btn active" data-filter="all">Tümü</button>
+        <button class="tab-btn" data-filter="active">Canlı İşlemde</button>
+        <button class="tab-btn" data-filter="uploaded">Sırada</button>
+        <button class="tab-btn" data-filter="completed">Hazır Videolar</button>
+      </div>
+      <input id="searchInput" class="input search-input" type="search" placeholder="Proje veya not ara..." />
+    </section>
+
+    <!-- Projects Grid -->
+    <section id="jobsGrid" class="jobs-grid"></section>
+    <section id="emptyState" class="empty-state hidden">
+      <div style="font-size:38px;">🎥</div>
+      <h3>Henüz yüklenmiş video yok</h3>
+      <p>Yukarıdaki alandan ilk referans videonu yükle — aşamaları burada canlı takip edip hazır videoyu izleyip indirebilirsin.</p>
+    </section>
+  </main>
+
+  <!-- Project Detail Modal -->
+  <div id="detailModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <div style="min-width:0;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2 id="detailTitle" style="margin:0;font-size:18px;"></h2>
+            <span id="detailBadge" class="badge"></span>
+          </div>
+          <div id="detailMeta" style="font-size:12px;color:var(--text-muted);margin-top:4px;"></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button id="detailWatchBtn" class="btn btn-sm">👁️ İzle &amp; Öğren</button>
+          <button id="detailProduceBtn" class="btn btn-primary btn-sm">⚡ AI ile Üret</button>
+          <button id="detailDeleteBtn" class="btn btn-danger btn-sm">Sil</button>
+          <button id="detailCloseBtn" class="btn btn-sm">Kapat ✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <!-- Live Pipeline Stepper -->
+        <div class="stepper-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+              <div style="font-size:12px;color:var(--text-muted);font-weight:600;">CANLI AŞAMA DURUMU</div>
+              <div id="detailStatusMsg" style="font-size:15px;font-weight:700;margin-top:2px;"></div>
+            </div>
+            <div id="detailProgressPct" style="font-size:22px;font-weight:800;color:var(--sky);">0%</div>
+          </div>
+          <div class="progress-track">
+            <div id="detailProgressFill" class="progress-fill" style="width:0%;"></div>
+          </div>
+          <div id="detailStepper" class="stepper"></div>
+        </div>
+
+        <!-- Produced Outputs Section -->
+        <div class="section-card">
+          <div class="section-title">
+            <span>✨ Üretilen Viral Videolar</span>
+            <span id="detailOutputCount" style="font-size:12px;color:var(--text-muted);"></span>
+          </div>
+          <div id="detailOutputsContainer"></div>
+        </div>
+
+        <!-- Reference Video + Info -->
+        <div class="two-col">
+          <div class="section-card">
+            <div class="section-title">
+              <span>📥 Gönderdiğin Referans Video</span>
+              <a id="detailRefDownload" class="btn btn-sm" download>Orijinali İndir</a>
+            </div>
+            <video id="detailRefVideo" class="video-player" controls playsinline preload="metadata"></video>
+            <div id="detailUserBrief" style="margin-top:12px;font-size:13px;color:var(--text-muted);"></div>
+          </div>
+
+          <div class="section-card" style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <div class="section-title" style="margin-bottom:8px;"><span>⚡ Canlı İşlem Geçmişi</span></div>
+              <div id="detailLogs" class="log-list"></div>
+            </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:14px;">
+              <div class="section-title" style="margin-bottom:8px;"><span>💬 Revize / Not Bırak</span></div>
+              <div id="detailNotes" class="notes-list"></div>
+              <form id="noteForm" class="note-form">
+                <input id="noteInput" class="input" type="text" placeholder="Örn: Kancayı biraz daha hızlandırabiliriz..." required />
+                <button type="submit" class="btn btn-primary btn-sm">Gönder</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analysis & Script -->
+        <div id="detailIntelSection" class="two-col hidden">
+          <div class="section-card">
+            <div class="section-title"><span>🧠 Viral Mantık Analizi</span></div>
+            <pre id="detailAnalysis" class="pre-box"></pre>
+          </div>
+          <div class="section-card">
+            <div class="section-title"><span>📝 Özgün Viral Senaryo</span></div>
+            <pre id="detailScript" class="pre-box"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal modal-sm" style="max-width:520px;">
+      <div class="modal-header">
+        <h2 style="margin:0;font-size:17px;">Panel &amp; AI Ayarları</h2>
+        <button id="settingsCloseBtn" class="btn btn-sm">Kapat ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="section-card">
+          <div class="section-title" style="margin-bottom:8px;">
+            <span>🌐 Cloudflare HTTPS Uzaktan Erişim</span>
+            <span id="tunnelStatusPill" class="badge badge-uploaded">Bağlanıyor</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input id="tunnelUrlInput" type="text" class="input" readonly placeholder="HTTPS tüneli hazırlanıyor..." />
+            <button type="button" id="copyTunnelBtn" class="btn btn-sm btn-emerald">Kopyala</button>
+          </div>
+          <div style="font-size:12px;color:var(--text-dim);margin-top:6px;">
+            Bu güvenli HTTPS linkiyle telefonunuzdan veya dış internetten şifrenizle panele erişebilirsiniz.
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-title" style="margin-bottom:8px;">
+            <span>🧠 claude-video (Kendini Geliştiren Skill)</span>
+            <span id="skillCountPill" class="badge badge-completed">0 kural</span>
+          </div>
+          <form id="skillTeachForm" style="display:flex;gap:8px;margin-bottom:10px;">
+            <input id="skillRuleInput" type="text" class="input" placeholder="Skile yeni bir kural öğret (örn. İlk 2 saniyede büyük kontrast kanca)..." required />
+            <button type="submit" id="skillTeachBtn" class="btn btn-primary btn-sm">Öğret</button>
+          </form>
+          <div id="skillLessonsList" class="log-list" style="max-height:190px;"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-title" style="margin-bottom:8px;">
+            <span>🌍 Bayrak &amp; Takım Arması Bilgi Bankası (Web Araştırma)</span>
+            <span id="emblemCountPill" class="badge badge-output">0 öğrenildi</span>
+          </div>
+          <form id="emblemResearchForm" style="display:flex;gap:8px;margin-bottom:10px;">
+            <input id="emblemQueryInput" type="text" class="input" placeholder="Ülke veya takım adı yaz (örn. Galatasaray, Brezilya, Real Madrid)..." required />
+            <button type="submit" id="emblemResearchBtn" class="btn btn-primary btn-sm">Araştır &amp; Öğren</button>
+          </form>
+          <div id="emblemsList" style="display:flex;flex-wrap:wrap;gap:8px;max-height:170px;overflow-y:auto;"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-title" style="margin-bottom:8px;">
+            <span>🩺 Otomatik Hata Denetimi (Self-Heal)</span>
+            <button type="button" id="runHealScanBtn" class="btn btn-sm btn-emerald">Şimdi Denetle &amp; Onar</button>
+          </div>
+          <div id="selfHealModelsText" style="font-size:12px;color:var(--text-muted);margin-bottom:8px;"></div>
+          <div id="selfHealLogs" class="log-list" style="max-height:180px;"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-title" style="margin-bottom:8px;">
+            <span>🎧 Kurulu Ses &amp; Medya Araçları</span>
+          </div>
+          <div id="toolsBadges" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-title" style="margin-bottom:10px;">
+            <span>⚡ NVIDIA NIM AI Üretim Motoru</span>
+            <span id="aiStatusPill" class="badge badge-uploaded">Kontrol ediliyor</span>
+          </div>
+          <div id="aiAlert" class="alert hidden"></div>
+          <form id="aiForm" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="field">
+              <label for="nvidiaKeyInput">NVIDIA API Anahtarı (Mevcut: <span id="maskedKeyLabel">Yok</span>)</label>
+              <input id="nvidiaKeyInput" type="password" class="input" placeholder="Yeni anahtar girmek için yapıştırın (nvapi-...)" />
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="autoProduceToggle" checked />
+              <span>Video yüklendiğinde NVIDIA AI üretimini otomatik başlat</span>
+            </label>
+            <button type="submit" class="btn btn-primary btn-sm">AI Ayarlarını Kaydet</button>
+          </form>
+        </div>
+
+        <div class="section-card">
+          <div class="section-title" style="margin-bottom:10px;"><span>🔒 Panel Şifresini Değiştir</span></div>
+          <div id="passAlert" class="alert hidden"></div>
+          <form id="passForm" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="field">
+              <label for="curPass">Mevcut Şifre</label>
+              <input id="curPass" type="password" class="input" required />
+            </div>
+            <div class="field">
+              <label for="newPass">Yeni Şifre (en az 6 karakter)</label>
+              <input id="newPass" type="password" class="input" minlength="6" required />
+            </div>
+            <div class="field">
+              <label for="newPass2">Yeni Şifre Tekrar</label>
+              <input id="newPass2" type="password" class="input" minlength="6" required />
+            </div>
+            <button type="submit" class="btn btn-sm">Şifreyi Güncelle</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

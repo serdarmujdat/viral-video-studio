@@ -1,0 +1,20 @@
+# Runtime databases, credentials & secrets (NEVER commit!)
+data/*
+!data/world-flags-pack.json
+
+# Heavy user uploads, generated videos, thumbnails & local binaries
+storage/uploads/
+storage/outputs/
+storage/thumbs/
+bin/
+logs/
+node_modules/
+
+# Python & OS caches
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+.env
+.env.*

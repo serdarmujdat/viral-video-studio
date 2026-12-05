@@ -1,0 +1,19 @@
+services:
+  viral-video-studio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: viral-video-studio
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3456}:3456"
+    environment:
+      - PORT=3456
+      - STUDIO_VOLUME_DIR=/data
+      - PANEL_PASSWORD=${PANEL_PASSWORD:-Akis-Kanca-5412!}
+      - NVIDIA_API_KEY=${NVIDIA_API_KEY:-}
+    volumes:
+      - studio_data:/data
+
+volumes:
+  studio_data:

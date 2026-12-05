@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giriş — Viral Video Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="login-shell">
+    <section class="login-card">
+      <div class="login-header">
+        <div class="brand-mark">
+          <div class="brand-icon">V</div>
+          <div>
+            <div class="brand-title">Viral Video Studio</div>
+            <div class="brand-sub">Özel Üretim &amp; Canlı Takip Paneli</div>
+          </div>
+        </div>
+        <h1>Panele Giriş Yap</h1>
+        <p>Referans videolarını yükle, üretim aşamalarını canlı izle ve hazır videoları indir.</p>
+      </div>
+
+      <div id="errorBox" class="alert alert-error hidden"></div>
+
+      <form id="loginForm" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="field">
+          <label for="password">Panel Şifresi</label>
+          <div class="password-wrap">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              class="input"
+              placeholder="Şifrenizi girin..."
+              autocomplete="current-password"
+              required
+              autofocus
+            />
+            <button type="button" id="togglePass" class="password-toggle" title="Şifreyi göster/gizle">Göster</button>
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="remember" checked />
+          <span>Bu cihazda oturumu açık tut (30 gün)</span>
+        </label>
+
+        <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%;padding:12px;">
+          Giriş Yap
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const passInput = document.getElementById('password');
+    const toggleBtn = document.getElementById('togglePass');
+    const rememberInput = document.getElementById('remember');
+    const errorBox = document.getElementById('errorBox');
+    const submitBtn = document.getElementById('submitBtn');
+
+    toggleBtn.addEventListener('click', () => {
+      const showing = passInput.type === 'text';
+      passInput.type = showing ? 'password' : 'text';
+      toggleBtn.textContent = showing ? 'Göster' : 'Gizle';
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Giriş yapılıyor...';
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            password: passInput.value,
+            remember: rememberInput.checked,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || 'Giriş başarısız.');
+        }
+        window.location.href = '/';
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Giriş Yap';
+        passInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>

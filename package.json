@@ -1,0 +1,12 @@
+{
+  "name": "viral-video-studio-panel",
+  "version": "1.0.0",
+  "description": "Şifreli Viral Video Üretim ve Canlı Takip Paneli",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "supervise": "node supervisor.mjs",
+    "cli": "node studio-cli.mjs"
+  }
+}

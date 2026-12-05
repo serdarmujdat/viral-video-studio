@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: viral-video-studio
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: standard
+    healthCheckPath: /api/health
+    disk:
+      name: studio-storage
+      mountPath: /data
+      sizeGB: 20
+    envVars:
+      - key: STUDIO_VOLUME_DIR
+        value: /data
+      - key: PANEL_PASSWORD
+        sync: false
+      - key: NVIDIA_API_KEY
+        sync: false

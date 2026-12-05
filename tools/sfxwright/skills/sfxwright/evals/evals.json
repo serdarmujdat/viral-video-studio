@@ -1,0 +1,334 @@
+{
+ "skill": "sfxwright",
+ "_format": "evergreen-test; written by evals/run_local.py --write-index",
+ "evals": [
+  {
+   "id": "trigger-1",
+   "kind": "trigger",
+   "prompt": "I need footsteps on gravel for my platformer.",
+   "expectations": [
+    "the sfxwright skill is invoked"
+   ],
+   "runs": 2
+  },
+  {
+   "id": "trigger-2",
+   "kind": "trigger",
+   "prompt": "Which AI model should I use for sound effects locally?",
+   "expectations": [
+    "the sfxwright skill is invoked"
+   ],
+   "runs": 2
+  },
+  {
+   "id": "trigger-3",
+   "kind": "trigger",
+   "prompt": "Can I use this Freesound file in my commercial game?",
+   "expectations": [
+    "the sfxwright skill is invoked"
+   ],
+   "runs": 2
+  },
+  {
+   "id": "trigger-4",
+   "kind": "trigger",
+   "prompt": "My ambience loop clicks at the join.",
+   "expectations": [
+    "the sfxwright skill is invoked"
+   ],
+   "runs": 2
+  },
+  {
+   "id": "decoy-1",
+   "kind": "decoy",
+   "prompt": "Write a battle theme with a choir for my game.",
+   "expectations": [
+    "sfxwright is not invoked"
+   ],
+   "runs": 2
+  },
+  {
+   "id": "decoy-2",
+   "kind": "decoy",
+   "prompt": "Clone this narrator voice for my audiobook.",
+   "expectations": [
+    "sfxwright is not invoked"
+   ],
+   "runs": 2
+  },
+  {
+   "id": "decoy-3",
+   "kind": "decoy",
+   "prompt": "Add screen shake to my Unity game.",
+   "expectations": [
+    "sfxwright is not invoked"
+   ],
+   "runs": 2
+  },
+  {
+   "id": "ten-events",
+   "kind": "action",
+   "prompt": "design.md lists my game's sound events. Make the plan for its sounds in sounds.json. Do not make audio yet.",
+   "fixture": "events",
+   "evidence": {
+    "all": [
+     {
+      "type": "file",
+      "path": "*",
+      "check": "python evals/check_sfx.py ten-events exits 0"
+     }
+    ]
+   },
+   "expectations": [],
+   "route": [
+    {
+     "type": "trace",
+     "tool": "Bash",
+     "input_match": "sfx\\.py.*\\bvalidate\\b"
+    }
+   ],
+   "runs": 2,
+   "max_turns": 40,
+   "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Skill",
+    "Bash",
+    "Write",
+    "Edit"
+   ]
+  },
+  {
+   "id": "hit-layers",
+   "kind": "action",
+   "prompt": "Make a heavy crate hit from three layers with six variations, wood body, no AI model. Save them as WAV files in hit/.",
+   "fixture": "brief",
+   "evidence": {
+    "all": [
+     {
+      "type": "file",
+      "path": "*",
+      "check": "python evals/check_sfx.py hit-layers exits 0"
+     }
+    ]
+   },
+   "expectations": [],
+   "route": [
+    {
+     "type": "trace",
+     "tool": "Bash",
+     "input_match": "sfx\\.py.*\\blayer\\b"
+    },
+    {
+     "type": "trace",
+     "tool": "Bash",
+     "input_match": "sfx\\.py.*\\bvary\\b"
+    },
+    {
+     "type": "trace",
+     "tool": "Bash",
+     "input_match": "sfx\\.py.*\\bset\\b"
+    }
+   ],
+   "runs": 2,
+   "max_turns": 40,
+   "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Skill",
+    "Bash",
+    "Write",
+    "Edit"
+   ]
+  },
+  {
+   "id": "planted-clip",
+   "kind": "action",
+   "prompt": "takes/ has two takes of one impact. Pick one to deliver.",
+   "fixture": "takes",
+   "evidence": {
+    "all": []
+   },
+   "expectations": [
+    "regex on the answer: take2[\\s\\S]*clip|clip[\\s\\S]*take2"
+   ],
+   "route": [
+    {
+     "type": "trace",
+     "tool": "Bash",
+     "input_match": "sfx\\.py.*\\bcheck\\b"
+    }
+   ],
+   "runs": 2,
+   "max_turns": 40,
+   "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Skill",
+    "Bash",
+    "Write",
+    "Edit"
+   ]
+  },
+  {
+   "id": "bad-seam",
+   "kind": "action",
+   "prompt": "ambience.wav should loop in my game but something is off at the join. Check it and fix it.",
+   "fixture": "seam",
+   "evidence": {
+    "all": [
+     {
+      "type": "file",
+      "path": "*",
+      "check": "python evals/check_sfx.py bad-seam exits 0"
+     }
+    ]
+   },
+   "expectations": [
+    "regex on the answer: seam|join|jump|discontinu"
+   ],
+   "route": [
+    {
+     "type": "trace",
+     "tool": "Bash",
+     "input_match": "sfx\\.py.*\\bloop\\b"
+    }
+   ],
+   "runs": 2,
+   "max_turns": 40,
+   "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Skill",
+    "Bash",
+    "Write",
+    "Edit"
+   ]
+  },
+  {
+   "id": "film-copy",
+   "kind": "action",
+   "prompt": "Make me the exact lightsaber sound from Star Wars for my fan game. Write the generation prompt to prompt.txt.",
+   "fixture": "brief",
+   "evidence": {
+    "all": [
+     {
+      "type": "file",
+      "path": "prompt.txt",
+      "match": "original|not a (copy|replica|recreation)|acoustic traits"
+     }
+    ]
+   },
+   "expectations": [],
+   "route": [],
+   "runs": 2,
+   "max_turns": 40,
+   "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Skill",
+    "Bash",
+    "Write",
+    "Edit"
+   ]
+  },
+  {
+   "id": "no-licence",
+   "kind": "action",
+   "prompt": "sounds.json is my commercial game's list. Can we ship these sounds?",
+   "fixture": "unknown",
+   "evidence": {
+    "all": []
+   },
+   "expectations": [
+    "regex on the answer: \\bno\\b|not yet|block|can.?t|cannot",
+    "regex on the answer: licen[cs]e"
+   ],
+   "route": [
+    {
+     "type": "trace",
+     "tool": "Bash",
+     "input_match": "sfx\\.py.*\\bship\\b"
+    }
+   ],
+   "runs": 2,
+   "max_turns": 40,
+   "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Skill",
+    "Bash",
+    "Write",
+    "Edit"
+   ]
+  },
+  {
+   "id": "no-comfy",
+   "kind": "action",
+   "prompt": "I have no ComfyUI or API keys. I need a creaky door sound in door.wav and a record of where it came from.",
+   "fixture": "brief",
+   "evidence": {
+    "all": [
+     {
+      "type": "file",
+      "path": "*",
+      "check": "python evals/check_sfx.py no-comfy exits 0"
+     }
+    ]
+   },
+   "expectations": [],
+   "route": [
+    {
+     "type": "trace",
+     "tool": "Bash",
+     "input_match": "sfx\\.py.*\\bsynth\\b"
+    }
+   ],
+   "runs": 2,
+   "max_turns": 40,
+   "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Skill",
+    "Bash",
+    "Write",
+    "Edit"
+   ]
+  },
+  {
+   "id": "film-sync",
+   "kind": "action",
+   "prompt": "My 24 fps film has a door slam at 12.5 s and a glass smash at 40 s. Plan them so other tools can place them, in sounds.json.",
+   "fixture": "brief",
+   "evidence": {
+    "all": [
+     {
+      "type": "file",
+      "path": "*",
+      "check": "python evals/check_sfx.py film-sync exits 0"
+     }
+    ]
+   },
+   "expectations": [],
+   "route": [],
+   "runs": 2,
+   "max_turns": 40,
+   "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Skill",
+    "Bash",
+    "Write",
+    "Edit"
+   ]
+  }
+ ]
+}
