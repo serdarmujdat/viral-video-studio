@@ -33,10 +33,8 @@ COPY .agents ./.agents
 COPY data/world-flags-pack.json ./data/world-flags-pack.json
 COPY storage/emblems ./storage/emblems
 
-# Prepare persistent volume mount point
+# Prepare persistent data directories (attach a Railway Volume mounted at /data for persistence)
 RUN mkdir -p /data/data /data/storage/uploads /data/storage/outputs /data/storage/thumbs /data/storage/emblems /data/logs
-
-VOLUME ["/data"]
 
 EXPOSE 3456
 
